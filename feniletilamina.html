@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Que música é essa?</title>
+
+<style>
+
+body{
+    margin:0;
+    background:black;
+
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    font-family:Arial, sans-serif;
+}
+
+.image{
+    width:500px;
+    max-width:90%;
+
+    cursor:pointer;
+}
+
+.hint{
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    color:gray;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.hint:hover{
+    color:white;
+}
+
+.hint:hover{
+    color:white;
+}
+
+.popup-bg{
+    display:none;
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.85);
+}
+
+.popup{
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%, -50%);
+
+    background:#111;
+
+    border:2px solid white;
+
+    color:white;
+
+    padding:30px;
+
+    width:320px;
+
+    text-align:center;
+}
+
+.close{
+    margin-top:20px;
+
+    background:black;
+
+    color:white;
+
+    border:1px solid white;
+
+    padding:10px 20px;
+
+    cursor:pointer;
+}
+
+.close:hover{
+    background:white;
+    color:black;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="letra.mp3" type="audio/mpeg">
+</audio>
+
+<img 
+    src="cifra.png" 
+    class="image"
+    onclick="tocarMusica()"
+>
+
+<p class="hint" onclick="abrirPopup()">
+    dica
+</p>
+
+<div class="popup-bg" id="popup">
+
+    <div class="popup">
+
+        <p>
+            Livro
+        </p>
+
+        <button class="close" onclick="fecharPopup()">
+            fechar
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function tocarMusica(){
+    document.getElementById("music").play();
+}
+
+function abrirPopup(){
+    document.getElementById("popup").style.display = "block";
+}
+
+function fecharPopup(){
+    document.getElementById("popup").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
